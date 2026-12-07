@@ -41,4 +41,21 @@ contract SimpleStorageTest is Test {
     function test_InitialValueIsZero() public view {
         assertEq(store.get(), 0);
     }
+
+    function test_AnyoneCanOverwrite() public {
+        store.set(100);
+
+        vm.prank(address(0xBEEF));
+        store.set(999);
+
+        assertEq(store.get(), 999);
+    }
+
+    function test_EventEmission() public {
+        vm.expectEmit(false, false, false, true);
+
+        emit SimpleStorage.ValueChanged(500);
+
+        store.set(500);
+    }
 }
