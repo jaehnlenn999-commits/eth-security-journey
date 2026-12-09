@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-//creating a smart contrct named SimpleStorage
+//contract declaration
 contract SimpleStorage {
-    //uint256-unsigned integer (non negative)
-    //private-only this contract can directlyaccess the variable
-    //Vslue-Variable name
+
+    //uint256-unsigned integer
+    //private-only this contract can directly access the variable
+    //Value-Variable name
     uint256 private value;
+
     //An event allows the contract to emit information that external aplications can monitor through blockchain logs
     event ValueChanged(uint256 newValue);
-    //The function changes the stored number, if a set(X) is clled the contract stores x and emits an event
+
+    //The function changes the stored number, if a set(X) is called the contract stores x and emits an event
 
     function set(uint256 _value) external {
         value = _value;
