@@ -1,66 +1,48 @@
-## Foundry
+# Chapter 2: Access Control
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+**Educational demo. Do not deploy.**
 
-Foundry consists of:
+## Overview
+`OwnedStorage` stores a single `uint256`. Anyone can read it, but only the current owner can change it or start an ownership transfer.
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## Why Two-Step Ownership Transfer?
+A one-step transfer replaces the owner immediately. Passing `address(0)` or a mistyped address can permanently lock all privileged functions.
 
-## Documentation
+The two-step pattern splits it in two:
+1. The current owner nominates a pending owner (`transferOwnership`).
+2. The pending owner explicitly accepts (`acceptOwnership`).
 
-https://book.getfoundry.sh/
+Ownership only changes when the intended recipient proves they control their address.
 
-## Usage
+## Tests
+- Initial owner is the deployer
+- Owner can set the value
+- Non-owners cannot set the value
+- Transfers to `address(0)` are rejected
+- Ownership changes only after the pending owner accepts
+- New owner can set the value; the previous owner cannot
+- A wrongly proposed address never gains control once the proposal is corrected
+- Fuzz test: `testFuzz_NonOwnerCannotTransfer(address caller)` shows no arbitrary non-owner can start a transfer
 
-### Build
+## Live Anvil Experiment
+Deployed locally with Anvil and interacted with Foundry's `cast`:
+- **Private key vs address:** the key signs transactions; the address is what the contract sees as `msg.sender`.
+- **Storage is public:** `private` only blocks other contracts. `cast storage $C 1 --rpc-url $RPC` reads the "private" value directly.
+- **Calls vs transactions:** `cast call` reads state for free; `cast send` signs and submits a state change.
+- **Access control in practice:** after transfer and acceptance, the new owner could write and the old owner was rejected.
 
-```shell
-$ forge build
+## Security Lessons
+- Enforce access control in the contract, never in the frontend.
+- Validate addresses and require explicit acceptance on ownership transfers.
+- `private` variables are not secret on a public blockchain.
+- Test both authorized actions and unauthorized attempts.
+
+## Known Limitations
+- The owner can't cancel a pending transfer except by nominating someone else.
+- No `renounceOwnership`, so the contract can't be made ownerless on purpose.
+- One compromised owner key controls everything (no multisig or timelock).
+
+## Run
 ```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+forge test -vv
 ```

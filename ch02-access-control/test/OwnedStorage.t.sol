@@ -96,4 +96,21 @@ contract OwnedStorageTest is Test {
         // 7. Verify previous owner's attempt changed nothing
         assertEq(store.get(), 777);
     }
+
+    function testFuzz_NonOwnerCannotTransfer(address caller) public {
+        // Exclude the actual owner
+        vm.assume(caller != address(this));
+
+        // Expect the access-control revert
+        vm.expectRevert(bytes("not owner"));
+
+        // Simulate the unauthorized caller
+        vm.prank(caller);
+
+        // Attempt ownership transfer
+        store.transferOwnership(address(0xCAFE));
+
+        // Verify ownership remains unchanged
+        assertEq(store.owner(), address(this));
+    }
 }
