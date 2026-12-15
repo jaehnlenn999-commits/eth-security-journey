@@ -12,7 +12,7 @@ contract TxOriginWallet {
     receive() external payable {}
 
     function transferTo(address payable to, uint256 amount) external {
-        require(tx.origin == owner, "not owner");
+        require(msg.sender == owner, "not owner");
         (bool ok,) = to.call{value: amount}("");
         require(ok, "send failed");
     }
