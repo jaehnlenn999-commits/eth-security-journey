@@ -24,7 +24,7 @@ contract ReentrancyTest is Test {
     function test_ReentrancyDrainsBank() public {
         vm.deal(hacker, 1 ether);
         vm.startPrank(hacker);
-        ReentrancyAttacker attacker = new ReentrancyAttacker(bank);
+        ReentrancyAttacker attacker = new ReentrancyAttacker(IBank(address(bank)));
         attacker.attack{value: 1 ether}();
         vm.stopPrank();
 

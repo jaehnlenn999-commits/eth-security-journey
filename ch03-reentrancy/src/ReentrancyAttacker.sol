@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import "./VulnerableBank.sol";
+interface IBank {
+    function deposit() external payable;
+    function withdraw() external;
+}
 
 // ATTACK DEMO. DO NOT DEPLOY.
 contract ReentrancyAttacker {
-    VulnerableBank public bank;
+    IBank public bank;
 
-    constructor(VulnerableBank _bank) {
+    constructor(IBank _bank) {
         bank = _bank;
     }
 
