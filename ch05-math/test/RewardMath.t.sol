@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test} from "forge-std/Test.sol";
+import {Test, stdError} from "forge-std/Test.sol";
 import {RewardMath} from "../src/RewardMath.sol";
 
 contract RewardMathTest is Test {
@@ -12,7 +12,7 @@ contract RewardMathTest is Test {
     }
 
     // Demonstrates precision loss from dividing first.
-    function test_DivideFirstLosesPrecision() public {
+    function test_DivideFirstLosesPrecision() public view {
         uint256 amount = 199;
         uint256 ratePercent = 10;
 
@@ -22,7 +22,7 @@ contract RewardMathTest is Test {
     }
 
     // Multiplying first preserves more precision.
-    function test_MultiplyFirstPreservesPrecision() public {
+    function test_MultiplyFirstPreservesPrecision() public view {
         uint256 amount = 199;
         uint256 ratePercent = 10;
 
@@ -40,7 +40,7 @@ contract RewardMathTest is Test {
     }
 
     // Unchecked addition wraps around.
-    function test_UncheckedAdditionWrapsToZero() public {
+    function test_UncheckedAdditionWrapsToZero() public view {
         uint256 maximum = type(uint256).max;
 
         uint256 result = rewardMath.addUnchecked(maximum, 1);
@@ -50,7 +50,7 @@ contract RewardMathTest is Test {
 
     // Fuzz test: checked addition should match normal arithmetic
     // whenever the sum does not overflow.
-    function testFuzz_CheckedAddition(uint128 a, uint128 b) public {
+    function testFuzz_CheckedAddition(uint128 a, uint128 b) public view {
         uint256 result = rewardMath.addChecked(a, b);
 
         assertEq(result, uint256(a) + uint256(b));
