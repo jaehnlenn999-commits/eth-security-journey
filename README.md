@@ -14,8 +14,8 @@ All contracts are deliberately vulnerable demos unless stated otherwise. Do not 
 | [ch03-reentrancy](ch03-reentrancy) | ETH handling, reentrancy exploit, CEI and reentrancy guard | ✅ Done |
 | [ch04-tokens](ch04-tokens) | ERC-20 from scratch, approval race, unchecked return values | ✅ Done |
 | [ch05-math](ch05-math) | Rounding, precision, overflow, first-depositor inflation attack | ✅ Done |
-| ch06 | Invariant testing | Current |
-| ch07 | Randomness, time manipulation, denial of service | Next |
+| ch06 | Invariant testing | Next |
+| ch07 | Randomness, time manipulation, denial of service | Planned |
 | ch08 | Proxies and upgrades | Planned |
 | ch09 | DeFi: AMMs, oracle manipulation, flash loans | Planned |
 | ch10 | Auditing: Slither, Echidna, writing a report | Planned |
