@@ -13,8 +13,8 @@ All contracts are deliberately vulnerable demos unless stated otherwise. Do not 
 | [ch02-access-control](ch02-access-control) | onlyOwner, two-step ownership, `tx.origin` phishing exploit, live Anvil run | ✅ Done |
 | [ch03-reentrancy](ch03-reentrancy) | ETH handling, reentrancy exploit, CEI and reentrancy guard | ✅ Done |
 | [ch04-tokens](ch04-tokens) | ERC-20 from scratch, approval race, unchecked return values | ✅ Done |
-| ch05 | Math and precision, staking rewards | Next |
-| ch06 | Invariant testing | Planned |
+| ch05 | Math and precision, staking rewards | Done |
+| ch06 | Invariant testing | Next |
 
 ## How each chapter works
 Build a contract, test it, attack it, fix it, document what was learned. Vulnerable and fixed versions are kept in the git history and, from Chapter 3, side by side.
